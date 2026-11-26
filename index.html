@@ -1,78 +1,342 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#132d4a"><title>Tobacco Word Scramble | Tobacco-Free Arcade</title>
-<style>:root{color-scheme:light;--ink:#18324b;--muted:#5b6f82;--blue:#2478c5;--teal:#079e96;--coral:#ff6f83;--gold:#ffc857;--violet:#8068d8;--sky:#eaf6ff;--line:#d9e6f0;--shadow:0 16px 42px #16355218}
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102e69">
+<title>Tobacco Word Scramble | Tobacco-Free Arcade</title>
+<style>
+:root{--ink:#102d58;--blue:#1678dc;--teal:#08a99b;--pink:#ff668c;--gold:#ffd34f;--purple:#8155db}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:ui-rounded,"Avenir Next",system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 8% 5%,#fff2c9 0,transparent 25rem),radial-gradient(circle at 95% 15%,#e7ddff 0,transparent 28rem),linear-gradient(145deg,#eaf7ff,#fff7f8)}
-button, input{font:inherit}
-button{cursor:pointer;touch-action:manipulation}
-button:focus-visible, input:focus-visible{outline:3px solid #142f4c;outline-offset:3px}
-header{background:linear-gradient(115deg,#132d4a,#205b86);color:white;padding:25px 18px 30px;text-align:center;position:relative;overflow:hidden}
-header:before, header:after{content:"";position:absolute;border-radius:50%;background:#ffffff0d;width:230px;height:230px;top:-145px}
-header:before{left:8%}
-header:after{right:8%}
-h1{margin:0;font-size:clamp(1.8rem,5vw,2.8rem);letter-spacing:-.04em}
-header p{margin:8px 0 0;color:#d7eaff}
-.top-tools{position:absolute;right:16px;top:14px;display:flex;gap:8px}
-.tool{background:#ffffff1c;color:white;border:1px solid #ffffff55;border-radius:99px;padding:8px 12px;font-weight:750;font-size:.88rem}
-main{max-width:1080px;margin:25px auto;padding:0 16px 44px}
-.panel{background:#ffffffed;border:1px solid #ffffff;border-radius:24px;padding:clamp(17px,4vw,30px);box-shadow:var(--shadow);min-height:470px}
-.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.head h2{margin:0;color:#163b5c;font-size:clamp(1.4rem,3vw,1.9rem)}
-.scorebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.pill{background:#e6f7f4;color:#08776f;padding:8px 13px;border-radius:99px;font-size:.92rem;font-weight:850}
-.streak{background:#fff2d7;color:#885b00}
-.instructions{color:var(--muted);margin:9px 0 19px;line-height:1.5}
-.stage{position:relative;min-height:295px;border-radius:20px;padding:clamp(16px,3vw,25px);background:linear-gradient(140deg,#eff8ff,#f7f2ff);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
-.stage:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#fff9;top:-130px;right:-65px}
-.stage>*{position:relative}
-.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:17px}
-.btn{border:0;border-radius:13px;padding:12px 18px;font-weight:850;box-shadow:0 4px 0 #00000013;transition:transform .16s,filter .16s}
-.btn:hover{filter:brightness(1.04);transform:translateY(-2px)}
-.btn:active{transform:translateY(1px);box-shadow:none}
-.primary{background:linear-gradient(120deg,#079e96,#18b6a6);color:white}
-.blue{background:linear-gradient(120deg,#2478c5,#469ee1);color:white}
-.soft{background:#e9f0f6;color:#25435d}
-.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
-.feedback{min-height:46px;max-width:720px;margin:14px auto 0;font-weight:750;line-height:1.45}
+body{margin:0;min-height:100vh;font-family:"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 10%,#fff3a8 0 5%,transparent 28%),radial-gradient(circle at 90% 12%,#e8b9ff 0 5%,transparent 27%),linear-gradient(140deg,#39c5f2,#246bd1 55%,#302c91);overflow-x:hidden}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid #102d58;outline-offset:3px}
+.bg-star{position:fixed;z-index:0;font-size:clamp(28px,5vw,58px);filter:drop-shadow(2px 4px 0 #153c91);animation:bob 4s ease-in-out infinite;pointer-events:none}
+.s1{left:2%;top:34%}.s2{right:2%;top:35%;animation-delay:1.2s}.s3{left:4%;bottom:5%;animation-delay:.6s}.s4{right:4%;bottom:5%;animation-delay:1.8s}
+@keyframes bob{50%{transform:translateY(-13px) rotate(8deg)}}
+header{position:relative;z-index:1;max-width:1440px;margin:18px auto 0;padding:15px 22px;display:flex;align-items:center;gap:18px;min-width:0;flex-wrap:wrap}
+.heading{min-width:0}
+.tools{flex:0 0 auto;max-width:100%}
+.sound{white-space:normal;max-width:100%}
+.logo{font-size:clamp(42px,6vw,72px);filter:drop-shadow(3px 5px 0 #08265e);transform:rotate(-8deg)}
+.heading{flex:1;background:linear-gradient(120deg,#123e83,#10275f);border:5px solid #25c4f4;border-radius:30px;padding:13px 22px;box-shadow:0 8px 0 #09245c}
+h1{margin:0;color:#fff;font-size:clamp(27px,4.3vw,55px);line-height:1.05;letter-spacing:-1.5px;text-shadow:3px 3px 0 #09245c}
+h1 span{color:#ffdc45}
+header p{margin:7px 0 0;color:#e5f6ff;font-weight:700;font-size:clamp(13px,1.6vw,18px)}
+.tools{display:flex;gap:9px;align-self:flex-start}
+.sound{border:3px solid #0b3e88;border-radius:18px;padding:11px 15px;color:white;background:linear-gradient(#8b62ed,#6336c5);font-weight:900;box-shadow:0 5px 0 #09245c}
+main{position:relative;z-index:1;max-width:1200px;margin:26px auto 38px;padding:0 18px}
+.game{background:linear-gradient(145deg,#fffdf3,#fff0d0);border:8px solid #ffca35;border-radius:42px;padding:clamp(18px,3vw,34px);box-shadow:0 12px 0 #104b9d,0 18px 0 #092c70,inset 0 0 0 4px white}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topline h2{margin:0;font-size:clamp(22px,3vw,32px);color:#153c75}
+.stats{display:flex;gap:9px;flex-wrap:wrap}
+.pill{padding:9px 15px;border-radius:99px;font-weight:1000;background:#c8fff0;color:#08765e;border:2px solid #7fe3ca;box-shadow:0 3px 0 #a1c9ba}
+.pill.streak{background:#fff0b9;color:#875300;border-color:#ffd45b}
+.instructions{color:#4d6685;font-size:clamp(14px,1.6vw,18px);font-weight:700;line-height:1.5;margin:12px 0 20px}
+.stage{position:relative;overflow:hidden;text-align:center;background:linear-gradient(145deg,#e9f7ff,#f4eaff);border:4px solid #d6e9ff;border-radius:30px;padding:clamp(20px,4vw,38px) 14px 24px;box-shadow:inset 0 0 0 3px #fff;min-height:390px}
+.stage:before,.stage:after{content:"";position:absolute;border-radius:50%;background:#fff9;width:180px;height:180px;pointer-events:none}
+.stage:before{top:-125px;right:-70px}.stage:after{bottom:-140px;left:-80px}
+.stage>*{position:relative;z-index:1}
+.case-label{display:inline-block;padding:8px 20px;border-radius:99px;background:#eadcff;color:#7440c3;font-size:14px;text-transform:uppercase;letter-spacing:.14em;font-weight:1000}
+.mission{font-size:clamp(15px,1.7vw,19px);font-weight:800;color:#536b89;margin:13px 0 6px}
+.tiles{display:flex;justify-content:center;align-items:center;gap:clamp(5px,1vw,11px);flex-wrap:wrap;min-height:clamp(78px,10vw,120px);margin:15px auto 12px}
+.letter{width:clamp(43px,6.5vw,76px);height:clamp(54px,7.5vw,88px);border:4px solid #43aaff;border-radius:18px;background:linear-gradient(#fff,#e3f0ff);color:#10559b;font-size:clamp(25px,4.5vw,48px);font-weight:1000;box-shadow:0 6px 0 #bd9148,0 9px 0 #1355a0,inset 0 0 0 2px #fff;transition:transform .15s,opacity .15s}
+.letter:hover:not(:disabled){transform:translateY(-6px) rotate(-3deg)}
+.letter:active:not(:disabled){transform:translateY(3px)}
+.letter:disabled{opacity:.35;filter:grayscale(.5);box-shadow:0 3px 0 #a7a7a7;cursor:default}
+.answer-label{display:block;font-weight:1000;color:#174b88;margin:14px 0 6px;font-size:16px}
+.answer-box{width:min(100%,760px);min-height:76px;margin:auto;padding:10px 12px;border:4px dashed #74b8f1;border-radius:20px;background:#fff;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;box-shadow:0 5px 0 #c7a15e}
+.answer-letter{min-width:clamp(32px,4.4vw,48px);height:clamp(39px,5vw,51px);padding:0 4px;display:grid;place-items:center;background:#fff0a8;border:2px solid #ffcb35;border-radius:10px;color:#744b00;font-size:clamp(22px,3.2vw,31px);font-weight:1000;cursor:pointer}
+.answer-letter:hover{transform:translateY(-3px)}
+.placeholder{font-size:16px;color:#8298b0;font-weight:700}
+.hint{max-width:800px;margin:17px auto 0;color:#536b89;font-weight:700;font-size:clamp(14px,1.6vw,18px);line-height:1.45}
+.feedback{min-height:0;max-width:850px;margin:15px auto 0;padding:10px 15px;border:2px solid #c8d9f0;border-radius:18px;background:#fff;color:#294d78;font-weight:900;font-size:clamp(14px,1.7vw,18px);display:flex;justify-content:center;align-items:center}
+.feedback.good{background:#dcffeb;border-color:#66d59a;color:#08653c}.feedback.bad{background:#ffe8e8;border-color:#ff9c9c;color:#9b3030}
+.row-tools{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.mini{border:2px solid #a8c9e8;background:#edf7ff;color:#164c80;border-radius:14px;padding:8px 14px;font-weight:900}
+.actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:25px auto 0}
+.action{border:4px solid #0d438d;border-radius:20px;padding:14px 22px;color:white;font-size:clamp(16px,1.8vw,21px);font-weight:1000;box-shadow:0 7px 0 #09275f;transition:transform .15s,filter .15s}
+.action:hover{filter:brightness(1.08);transform:translateY(-3px)}.action:active{transform:translateY(4px);box-shadow:0 3px 0 #09275f}
+.check{background:linear-gradient(#8af34d,#25b947)}.next{background:linear-gradient(#40c5ff,#0872d7)}.reset{background:linear-gradient(#cf72ff,#8238ce)}
+.action:disabled{opacity:.5;cursor:not-allowed;transform:none}
+ .footer-note{text-align:center;color:white;font-weight:800;text-shadow:1px 2px 2px #123b81;margin:19px 0 0}
+.actions{width:100%;align-items:stretch}
+.action{max-width:100%;white-space:normal}
+@media(max-width:900px){
+  header{gap:10px;padding:12px 16px}
+  .logo{font-size:48px}
+  .heading{flex:1 1 calc(100% - 75px)}
+  .tools{margin-left:auto}
+  h1{overflow-wrap:anywhere}
+}
+@media(max-width:520px){
+  header{justify-content:center}
+  .logo{font-size:38px}
+  .heading{order:2;flex:1 1 100%;width:100%;text-align:center}
+  .tools{order:1;margin-left:auto}
+  .actions{gap:10px;margin-top:20px}
+  .action{flex:1 1 100%;padding:12px 14px;font-size:17px}
+}
+.win-pop{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%) scale(.7);z-index:20;pointer-events:none;opacity:0;background:linear-gradient(135deg,#fff36b,#ffb9e7);border:5px solid #fff;border-radius:28px;padding:22px 34px;text-align:center;box-shadow:0 10px 0 #8a45c8,0 18px 40px #102d5866;color:#58308f;font-size:clamp(24px,5vw,42px);font-weight:1000;white-space:normal;width:max-content;max-width:90vw}.win-pop.show{animation:winBounce 1.25s ease forwards}@keyframes winBounce{0%{opacity:0;transform:translate(-50%,-40%) scale(.5)}18%{opacity:1;transform:translate(-50%,-55%) scale(1.12)}32%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%) scale(.92)}}
+.confetti-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:10}
+.confetti{position:absolute;top:-20px;width:10px;height:18px;animation:drop 1.7s linear forwards}
+@keyframes drop{to{transform:translateY(110vh) rotate(740deg);opacity:0}}
+@media(max-width:760px){header{margin-top:10px;padding:10px 12px;flex-wrap:wrap;gap:9px}.logo{font-size:45px}.heading{order:2;flex-basis:100%;padding:12px 15px}.tools{margin-left:auto}.sound{padding:8px 10px;font-size:13px}main{margin-top:22px;padding:0 10px}.game{border-width:6px;border-radius:28px;padding:17px 12px}.stage{min-height:380px;padding:20px 8px}.topline h2{font-size:21px}.action{padding:12px 15px;border-radius:16px}.stats{gap:5px}.pill{font-size:13px;padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+
+/* Keep every scrambled letter perfectly centered inside its bubble. */
+.letter {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  line-height: 1;
+  text-align: center;
+}
 
 
+/* Keep score, streak, and timer badges inside the game panel. */
+.topline{width:100%;min-width:0;margin-bottom:8px;padding-bottom:0}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  margin-bottom:8px;
+  width:100%;
+  min-width:0;
+  gap:9px;
+}
+.pill{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:5px;
+  min-width:0;
+  max-width:100%;
+  white-space:normal;
+  text-align:center;
+  overflow-wrap:anywhere;
+  padding:9px 10px;
+}
+.check-reminder{
+  margin:18px auto 0;
+  max-width:850px;
+  text-align:center;
+  color:#536b89;
+  font-size:clamp(14px,1.5vw,17px);
+  font-weight:800;
+  line-height:1.4;
+}
+@media(max-width:620px){
+  .topline{margin-bottom:10px}
+  .stats{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pill{padding:8px 12px}
+}
 
-.case-label{font-size:.8rem;text-transform:uppercase;letter-spacing:.14em;color:#8068d8;font-weight:900;margin-bottom:10px}
-.scramble{font-size:clamp(1.9rem,6vw,3rem);letter-spacing:.16em;font-weight:950;color:#216eb3;background:#fff;border:2px solid #d9eafa;border-radius:16px;padding:13px 22px;margin:13px 0;box-shadow:0 6px 18px #1e619a12}
-.answer{width:min(100%,420px);padding:14px 16px;border:2px solid #c8d9e7;border-radius:13px;font-size:1.1rem;text-align:center;background:#fff;color:var(--ink)}
-.hint{color:#5b6f82;max-width:620px;line-height:1.45}
-.tiny{font-size:.85rem;color:#6d8193}
-@media (max-width:680px){.top-tools{position:static;justify-content:center;margin-bottom:10px}.panel{min-height:0}.stage{min-height:320px}}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}</style></head><body>
-<header><div class="top-tools"><button class="tool" id="soundToggle" type="button" aria-pressed="false">🔊 Sound on</button></div><h1>Tobacco Word Scramble</h1><p>🔤 Unscramble words about health and tobacco prevention.</p></header>
-<main class="single-game"><section class="panel" id="scramble" role="tabpanel" aria-labelledby="tab-scramble">
-  <div class="head"><h2>🔤 Tobacco Word Scramble</h2><div class="scorebar"><span class="pill">Solved: <b id="scrambleScore">0</b></span><span class="pill streak">Streak: <b id="wordStreak">0</b></span></div></div>
-  <p class="instructions">Unscramble a word about tobacco prevention, health, and positive choices. New words are dealt without repeats until you've played the whole deck.</p>
-  <div class="stage"><div class="case-label">🧠 Word puzzle</div><div class="scramble" id="scrambledWord" aria-label="Scrambled letters"></div><p class="hint" id="scrambleHint"></p><label class="tiny" for="wordAnswer">Your answer</label><input class="answer" id="wordAnswer" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Type the word here"><p class="feedback" id="scrambleFeedback" aria-live="polite"></p></div>
-  <div class="actions"><button class="btn primary" id="wordCheck">Check answer</button><button class="btn blue" id="wordNext">New word</button><button class="btn soft" id="wordReset">↻ Reset score</button></div>
- </section></main>
+
+/* Compact single-screen layout: keep the game controls and puzzle in view. */
+header{margin-top:10px;padding-top:9px;padding-bottom:9px;gap:14px}
+.logo{font-size:clamp(34px,4vw,52px)}
+.heading{padding:11px 18px;border-radius:24px}
+h1{font-size:clamp(24px,3.4vw,43px)}
+header p{margin-top:4px}
+main{margin:13px auto 15px;padding:0 14px}
+.game{padding:clamp(15px,2vw,24px);border-width:6px;border-radius:30px}
+.instructions{font-size:clamp(14px,1.35vw,17px);line-height:1.4;margin:8px 0 13px}
+.topline{margin-bottom:9px!important}
+.stats{gap:9px;margin-bottom:7px!important}
+.pill{padding:8px 12px;font-size:clamp(13px,1.15vw,15px)}
+.stage{min-height:0;padding:clamp(14px,1.8vw,22px) 12px 16px;border-radius:24px}
+.case-label{padding:6px 15px;font-size:13px}
+.mission{font-size:clamp(14px,1.4vw,17px);margin:9px 0 5px}
+.tiles{min-height:clamp(62px,7.5vw,84px);margin:10px auto 8px;gap:7px}
+.letter{width:clamp(39px,4.9vw,62px);height:clamp(47px,5.9vw,70px);font-size:clamp(23px,3.6vw,38px);border-radius:14px;box-shadow:0 5px 0 #bd9148,0 7px 0 #1355a0,inset 0 0 0 2px #fff}
+.answer-label{margin:10px 0 5px;font-size:15px}
+.answer-box{min-height:60px;padding:8px 10px;border-radius:17px}
+.answer-letter{min-width:clamp(28px,3.5vw,40px);height:36px;font-size:clamp(18px,2.5vw,25px)}
+.row-tools{margin-top:9px;gap:8px}
+.mini{padding:7px 12px;font-size:14px}
+.hint{margin:11px auto 0;font-size:clamp(13px,1.3vw,16px);line-height:1.4}
+.feedback{min-height:42px;margin:10px auto 0;padding:8px 12px;font-size:clamp(13px,1.35vw,16px)}
+.check-reminder{margin:10px auto 0;font-size:clamp(13px,1.25vw,15px);line-height:1.35}
+.actions{margin:15px auto 0;gap:11px}
+.action{padding:11px 17px;font-size:clamp(15px,1.6vw,19px);border-width:3px;border-radius:16px;box-shadow:0 5px 0 #09275f}
+.footer-note{margin:12px 0 0;font-size:14px}
+@media(max-height:780px) and (min-width:761px){
+  header{margin-top:4px;padding-top:6px;padding-bottom:6px}
+  main{margin-top:8px;margin-bottom:8px}
+  .game{padding:13px 17px}
+  .stage{padding-top:11px;padding-bottom:11px}
+  .tiles{min-height:55px;margin:7px auto 5px}
+  .letter{height:47px;width:41px}
+  .answer-box{min-height:50px}
+  .hint,.feedback,.check-reminder{margin-top:7px}
+  .actions{margin-top:10px}
+}
+@media(max-width:760px){
+  header{margin-top:5px}
+  main{margin-top:8px}
+  .game{padding:12px 10px}
+  .stage{padding:12px 7px}
+  .actions{margin-top:10px}
+  .action{flex:1 1 100%}
+}
+@media(max-height:850px) and (max-width:760px){
+  .bg-star{display:none}
+  header{padding-top:5px;padding-bottom:5px}
+  main{margin-top:5px}
+  .game{padding:11px 9px}
+  .instructions{margin:6px 0 9px}
+  .stage{padding-top:11px;padding-bottom:11px}
+  .tiles{min-height:53px;margin:7px auto 5px}
+  .letter{height:46px;width:39px}
+  .answer-box{min-height:49px}
+  .hint,.feedback,.check-reminder{margin-top:7px}
+  .actions{margin-top:9px;gap:8px}
+  .action{padding:9px 11px}
+  .footer-note{margin-top:6px}
+}
+
+</style>
+</head>
+<body>
+<div class="bg-star s1">⭐</div><div class="bg-star s2">🌟</div><div class="bg-star s3">🎈</div><div class="bg-star s4">💜</div>
+<header>
+ <div class="logo" aria-hidden="true">🏆</div>
+ <div class="heading"><h1>Tobacco <span>Word Scramble</span></h1></div>
+ <div class="tools"><button class="sound" id="soundToggle" type="button" aria-pressed="true">🔊 Sound on</button></div>
+</header>
+<main><section class="game" aria-label="Tobacco Word Scramble game">
+ <p class="instructions">Unscramble the letters to reveal words related to tobacco prevention, smoking, health, and positive choices.</p>
+ <div class="topline"><div class="stats"><span class="pill">🏅 Solved: <b id="scrambleScore">0</b></span><span class="pill streak">🔥 Streak: <b id="wordStreak">0</b></span><span class="pill" style="background:#e9ddff;color:#6235a8;border-color:#c4a9ff">⏳ Time left: <b id="wordTimer">0:30</b></span></div></div>
+ 
+ <div class="stage">
+  <div class="case-label">🧠 Mission: Unscramble it!</div>
+  <div class="mission">Tap the mixed-up letters in the correct order</div>
+  <div class="tiles" id="scrambledWord" aria-label="Scrambled letter tiles"></div>
+  <span class="answer-label">👇 YOUR ANSWER</span>
+  <div class="answer-box" id="answerBox" aria-live="polite"><span class="placeholder">Your letters will appear here!</span></div>
+  <div class="row-tools"><button class="mini" id="undoLetter" type="button">↶ Undo last</button><button class="mini" id="clearLetters" type="button">✕ Clear answer</button></div>
+  <p class="hint" id="scrambleHint"></p>
+  <p class="feedback" id="scrambleFeedback" aria-live="polite">✨ Ready? Tap the letters to start building your answer!</p>
+ </div>
+ <p class="check-reminder">After arranging all the letters, click <strong>Check answer</strong> to see if your word is correct.</p>
+  <div class="actions"><button class="action check" id="wordCheck" type="button">✓ Check answer</button><button class="action next" id="wordNext" type="button">⟳ New word</button><button class="action reset" id="wordReset" type="button">↻ Reset score</button></div>
+</section><p class="footer-note">💡 Every correct answer earns a point. Keep your streak going!</p></main>
+<div class="confetti-layer" id="confetti"></div><div class="win-pop" id="winPop" role="status">🎉 YOU DID IT! 🎉<br><span style="font-size:.55em">Fantastic work!</span></div>
 <script>
 const $=id=>document.getElementById(id);
 const shuffle=list=>{const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-
-
 let soundOn=true,audioCtx=null;
-function sound(kind="tap"){
+function tone(freq,duration,wave="sine",delay=0){
  if(!soundOn)return;
- try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;audioCtx=audioCtx||new C();if(audioCtx.state==="suspended")audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);const now=audioCtx.currentTime;const cfg=kind==="good"?[660,.16]:kind==="bad"?[180,.2]:kind==="pop"?[520,.08]:[420,.06];o.type=kind==="good"?"sine":"triangle";o.frequency.setValueAtTime(cfg[0],now);if(kind==="good")o.frequency.exponentialRampToValueAtTime(990,now+.12);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.11,now+.012);g.gain.exponentialRampToValueAtTime(.0001,now+cfg[1]);o.start(now);o.stop(now+cfg[1]+.02)}catch(e){}
+ try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;audioCtx=audioCtx||new C();if(audioCtx.state==="suspended")audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=wave;o.frequency.value=freq;o.connect(g);g.connect(audioCtx.destination);const t=audioCtx.currentTime+delay;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.09,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.start(t);o.stop(t+duration+.02)}catch(e){}
 }
-$("soundToggle").addEventListener("click",()=>{soundOn=!soundOn;$("soundToggle").textContent=soundOn?"🔊 Sound on":"🔇 Sound off";$("soundToggle").setAttribute("aria-pressed",String(!soundOn));if(soundOn)sound("good")});
-function feedback(id,msg,type="neutral"){const el=$(id);el.textContent=msg;el.className="feedback "+type}
-
-let scrambleScore=0,wordStreak=0,wordDeck=[],currentWord=null,wordSolved=false;
+function sound(kind="tap"){
+ if(kind==="good"){tone(523,.13);tone(659,.13,"sine",.12);tone(784,.2,"sine",.24)}
+ else if(kind==="bad"){tone(220,.19,"triangle");tone(165,.2,"triangle",.13)}
+ else tone(430,.055,"triangle");
+}
+$("soundToggle").addEventListener("click",()=>{soundOn=!soundOn;$("soundToggle").textContent=soundOn?"🔊 Sound on":"🔇 Sound off";$("soundToggle").setAttribute("aria-pressed",String(soundOn));if(soundOn)sound("good")});
+function feedback(msg,type=""){const el=$("scrambleFeedback");el.textContent=msg;el.className="feedback "+type;el.style.display=msg?"flex":"none"}
+let scrambleScore=0,wordStreak=0,wordDeck=[],currentWord=null,selected=[],locked=false;
+const WORD_TIME_LIMIT=15;
+let timerSeconds=WORD_TIME_LIMIT,timerInterval=null,timerStarted=false;
+function showTimer(){const m=Math.floor(timerSeconds/60),s=String(timerSeconds%60).padStart(2,"0");$("wordTimer").textContent=m+":"+s}
+function stopTimer(){if(timerInterval){clearInterval(timerInterval);timerInterval=null}}
+function timeExpired(){
+ stopTimer();locked=true;wordStreak=0;$("wordStreak").textContent=wordStreak;
+ renderTiles();renderAnswer();$("wordCheck").disabled=true;
+ feedback("⏰ Time's up! The word was "+currentWord[0]+". Choose New word to try again.","bad");
+ sound("bad");
+}
+function startTimer(){
+ if(timerStarted||locked)return;
+ timerStarted=true;
+ timerInterval=setInterval(()=>{
+  timerSeconds=Math.max(0,timerSeconds-1);showTimer();
+  if(timerSeconds===0)timeExpired();
+ },1000);
+}
+function resetTimer(){stopTimer();timerSeconds=WORD_TIME_LIMIT;timerStarted=false;showTimer()}
+function quickCongrats(){const pop=$("winPop");pop.classList.remove("show");void pop.offsetWidth;pop.classList.add("show");setTimeout(()=>pop.classList.remove("show"),1350)}
 const wordDeckSource=[
-["NICOTINE","The addictive substance found in many tobacco and nicotine products."],["LUNGS","Organs that help you breathe and can be harmed by tobacco smoke."],["HEALTH","What you protect by choosing to stay tobacco-free."],["CHOICE","A decision you make for yourself."],["AEROSOL","The mist released by e-cigarettes; it is not simply water vapor."],["QUITTING","The process of stopping tobacco use."],["SECONDHAND","Describes smoke breathed in from someone else's tobacco use."],["ADDICTION","A condition involving difficulty stopping use of a substance."],["PREVENTION","Actions taken to stop a problem before it starts."],["SUPPORT","Help from friends, family, or trained professionals."],["TOBACCO","The plant used in products such as cigarettes."],["BREATHE","What your lungs help you do."],["CHEMICALS","Substances that can be found in tobacco smoke and aerosol."],["RESOURCES","Helpful services or information for people who want to quit."],["WELLNESS","A state of health and well-being."],["CHOICES","Decisions that can support a healthy future."],["AIRWAYS","Passages that carry air into and out of your lungs."],["SMOKELESS","A word used for some tobacco products that are not smoked; they are still harmful."],["HEART","An organ that tobacco use can harm."],["FACTS","Information that can be checked and supported by evidence."]
+["NICOTINE","The addictive substance found in many tobacco and nicotine products."],
+["LUNGS","Organs that help you breathe and can be harmed by tobacco smoke."],
+["HEALTH","What you protect by choosing to stay tobacco-free."],
+["CHOICE","A decision you make for yourself."],
+["AEROSOL","The mist released by e-cigarettes; it is not simply water vapor."],
+["QUITTING","The process of stopping tobacco use."],
+["SECONDHAND","Describes smoke breathed in from someone else's tobacco use."],
+["ADDICTION","A condition involving difficulty stopping use of a substance."],
+["PREVENTION","Actions taken to stop a problem before it starts."],
+["SUPPORT","Help from friends, family, or trained professionals."],
+["TOBACCO","The plant used in products such as cigarettes."],
+["BREATHE","What your lungs help you do."],
+["CHEMICALS","Substances that can be found in tobacco smoke and aerosol."],
+["RESOURCES","Helpful services or information for people who want to quit."],
+["WELLNESS","A state of health and well-being."],
+["CHOICES","Decisions that can support a healthy future."],
+["AIRWAYS","Passages that carry air into and out of your lungs."],
+["SMOKELESS","A word used for some tobacco products that are not smoked; they are still harmful."],
+["HEART","An organ that tobacco use can harm."],
+["FACTS","Information that can be checked and supported by evidence."],
+["CARCINOGEN","A substance that can cause cancer."],
+["WITHDRAWAL","Physical or emotional effects that can happen when someone stops using nicotine."],
+["CRAVINGS","Strong urges to use a substance such as nicotine."],
+["CESSATION","Another word for stopping tobacco use."],
+["FORMALDEHYDE","A harmful chemical that can be found in tobacco smoke."],
+["BENZENE","A toxic chemical found in tobacco smoke and other sources."],
+["CARBONMONOXIDE","A poisonous gas in cigarette smoke that reduces the blood's ability to carry oxygen."],
+["EMPHYSEMA","A lung disease that damages air sacs and makes breathing difficult."],
+["STROKE","A medical emergency that happens when blood flow to part of the brain is blocked or a blood vessel bursts."],
+["GUMDISEASE","A condition that can damage the gums and tissues supporting the teeth; tobacco use increases the risk."],
+["THIRDHAND","Tobacco residue that remains on surfaces, clothing, and other materials after smoking."],
+["RESPIRATORY","Related to breathing or the lungs."],
+["CARDIOVASCULAR","Related to the heart and blood vessels."],
+["DEPENDENCE","A state in which the body or brain has adapted to a substance, making it difficult to stop using it."],
+["IRRITANTS","Substances that can cause soreness or inflammation in the body."],
+["MENTHOL","A flavoring that creates a cooling sensation and is used in some tobacco products."],
+["FLAVORINGS","Ingredients added to products to give them a particular taste or smell."],
+["MARKETING","Ways companies promote products to attract customers."],
+["MISINFORMATION","False or inaccurate information that can mislead people."]
 ];
-function scrambledLetters(word){let letters=word.split(""),mixed;do{mixed=shuffle(letters).join("")}while(mixed===word&&word.length>1);return mixed}
-function nextWord(){if(!wordDeck.length)wordDeck=shuffle(wordDeckSource);currentWord=wordDeck.pop();wordSolved=false;$("scrambledWord").textContent=scrambledLetters(currentWord[0]);$("scrambleHint").textContent="Hint: "+currentWord[1];$("wordAnswer").value="";$("wordAnswer").disabled=false;$("wordCheck").disabled=false;feedback("scrambleFeedback","Take your time—you can try more than once.");}
-function checkWord(){if(!currentWord||wordSolved)return;const guess=$("wordAnswer").value.trim().toUpperCase().replace(/[^A-Z]/g,"");if(!guess){feedback("scrambleFeedback","Type a guess first.");return}if(guess===currentWord[0]){wordSolved=true;scrambleScore++;wordStreak++;$("scrambleScore").textContent=scrambleScore;$("wordStreak").textContent=wordStreak;$("wordAnswer").disabled=true;$("wordCheck").disabled=true;feedback("scrambleFeedback","🌟 Correct! "+currentWord[0]+" — great work. Choose New word to continue.","good");sound("good")}else{wordStreak=0;$("wordStreak").textContent=wordStreak;feedback("scrambleFeedback","Not quite. Check the hint and try again!","bad");sound("bad")}}
-$("wordCheck").addEventListener("click",checkWord);$("wordAnswer").addEventListener("keydown",e=>{if(e.key==="Enter")checkWord()});
+function scrambledLetters(word){let a=word.split(""),mixed;do{mixed=shuffle(a)}while(mixed.join("")===word&&word.length>1);return mixed}
+function renderTiles(){
+ const area=$("scrambledWord");area.innerHTML="";
+ currentWord.tiles.forEach((letter,index)=>{const b=document.createElement("button");b.type="button";b.className="letter";b.textContent=letter;b.disabled=locked||selected.some(x=>x.index===index);b.setAttribute("aria-label","Select letter "+letter);b.addEventListener("click",()=>chooseLetter(index));area.append(b)});
+}
+function renderAnswer(){
+ const box=$("answerBox");box.innerHTML="";
+ if(!selected.length){const s=document.createElement("span");s.className="placeholder";s.textContent="Your letters will appear here!";box.append(s);return}
+ selected.forEach((item,pos)=>{const b=document.createElement("button");b.type="button";b.className="answer-letter";b.textContent=item.letter;b.title="Tap to remove this letter";b.setAttribute("aria-label","Remove letter "+item.letter);b.disabled=locked;b.addEventListener("click",()=>removeLetter(pos));box.append(b)});
+}
+function chooseLetter(index){if(locked||selected.some(x=>x.index===index))return;startTimer();selected.push({index,letter:currentWord.tiles[index]});renderTiles();renderAnswer();sound("tap");feedback("✨ Nice! Keep tapping letters to complete the word.");}
+function removeLetter(pos){if(locked)return;selected.splice(pos,1);renderTiles();renderAnswer();sound("tap");feedback("↶ Letter removed. Keep going!");}
+function undo(){if(!selected.length||locked)return;selected.pop();renderTiles();renderAnswer();sound("tap");feedback("↶ Last letter removed.");}
+function clearAnswer(){if(locked)return;selected=[];renderTiles();renderAnswer();sound("tap");feedback("All clear! Try building the word again.");}
+function celebrate(){
+ const host=$("confetti"),colors=["#ffda38","#ff5d91","#5be0a0","#fff","#a77aff","#ff9e38"];
+ for(let i=0;i<85;i++){const p=document.createElement("i");p.className="confetti";p.style.left=Math.random()*100+"%";p.style.background=colors[i%colors.length];p.style.animationDelay=Math.random()*.45+"s";host.append(p);setTimeout(()=>p.remove(),2300)}
+}
+function nextWord(){
+ if(!wordDeck.length)wordDeck=shuffle(wordDeckSource);
+ currentWord=wordDeck.pop();currentWord.tiles=scrambledLetters(currentWord[0]);selected=[];locked=false;resetTimer();
+ $("scrambleHint").textContent="💡 Use this hint to help you: "+currentWord[1];renderTiles();renderAnswer();feedback("");
+ $("wordCheck").disabled=false;
+}
+function checkWord(){
+ if(locked)return;
+ if(selected.length!==currentWord[0].length){feedback("👆 Choose all "+currentWord[0].length+" letters before checking.","bad");sound("bad");return}
+ const guess=selected.map(x=>x.letter).join("");
+ if(guess===currentWord[0]){
+  locked=true;stopTimer();scrambleScore++;wordStreak++;$("scrambleScore").textContent=scrambleScore;$("wordStreak").textContent=wordStreak;
+  renderTiles();renderAnswer();$("wordCheck").disabled=true;
+  feedback("🎉 Brilliant! "+currentWord[0]+" is correct! Choose New word to keep playing.","good");sound("good");celebrate();quickCongrats();
+ }else{
+  wordStreak=0;$("wordStreak").textContent=wordStreak;feedback("💫 Not quite! Try a different letter order, or use Undo / Clear.","bad");sound("bad");
+ }
+}
+$("wordCheck").addEventListener("click",checkWord);
 $("wordNext").addEventListener("click",()=>{nextWord();sound("tap")});
 $("wordReset").addEventListener("click",()=>{scrambleScore=0;wordStreak=0;wordDeck=[];$("scrambleScore").textContent="0";$("wordStreak").textContent="0";nextWord();sound("tap")});
+$("undoLetter").addEventListener("click",undo);$("clearLetters").addEventListener("click",clearAnswer);
 nextWord();
 </script></body></html>
