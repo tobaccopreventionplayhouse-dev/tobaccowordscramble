@@ -19,7 +19,7 @@ header{position:relative;z-index:1;max-width:1440px;margin:18px auto 0;padding:1
 .sound{white-space:normal;max-width:100%}
 .logo{font-size:clamp(42px,6vw,72px);filter:drop-shadow(3px 5px 0 #08265e);transform:rotate(-8deg)}
 .heading{flex:1;background:linear-gradient(120deg,#123e83,#10275f);border:5px solid #25c4f4;border-radius:30px;padding:13px 22px;box-shadow:0 8px 0 #09245c}
-h1{margin:0;color:#fff;font-size:clamp(27px,4.3vw,55px);line-height:1.05;letter-spacing:-1.5px;text-shadow:3px 3px 0 #09245c}
+h1{margin:0;color:#fff;font-size:clamp(27px,4.3vw,55px);line-height:1.05;letter-spacing:-1.5px;text-shadow:3px 3px 0 #09245c;text-align:center}
 h1 span{color:#ffdc45}
 header p{margin:7px 0 0;color:#e5f6ff;font-weight:700;font-size:clamp(13px,1.6vw,18px)}
 .tools{display:flex;gap:9px;align-self:flex-start}
@@ -58,7 +58,10 @@ main{position:relative;z-index:1;max-width:1200px;margin:26px auto 38px;padding:
 .action:hover{filter:brightness(1.08);transform:translateY(-3px)}.action:active{transform:translateY(4px);box-shadow:0 3px 0 #09275f}
 .check{background:linear-gradient(#8af34d,#25b947)}.next{background:linear-gradient(#40c5ff,#0872d7)}.reset{background:linear-gradient(#cf72ff,#8238ce)}
 .action:disabled{opacity:.5;cursor:not-allowed;transform:none}
- .footer-note{text-align:center;color:white;font-weight:800;text-shadow:1px 2px 2px #123b81;margin:19px 0 0}
+ .footer-note{text-align:center;color:white;font-weight:800;text-shadow:1px 2px 2px #123b81;margin:42px 0 0}
+ .why-matters{margin:34px auto 0;padding:22px clamp(18px,3vw,30px);max-width:1050px;border:4px solid #ffda58;border-radius:26px;background:linear-gradient(135deg,#fff8d9,#fff);box-shadow:0 8px 0 #104b9d;text-align:center}
+ .why-matters h2{margin:0 0 12px;color:#153c75;font-size:clamp(22px,2.8vw,30px)}
+ .why-matters p{margin:0;color:#405d7e;font-size:clamp(15px,1.55vw,18px);font-weight:700;line-height:1.6}
 .actions{width:100%;align-items:stretch}
 .action{max-width:100%;white-space:normal}
 @media(max-width:900px){
@@ -204,7 +207,7 @@ main{margin:13px auto 15px;padding:0 14px}
  <div class="tools"><button class="sound" id="soundToggle" type="button" aria-pressed="true">🔊 Sound on</button></div>
 </header>
 <main><section class="game" aria-label="Tobacco Word Scramble game">
- <p class="instructions">Unscramble the letters to reveal words related to tobacco prevention, smoking, health, and positive choices.</p>
+ <p class="instructions">After arranging all the letters, click the check answer button to see if your word is correct, then click the new word button to go again!</p>
  <div class="topline"><div class="stats"><span class="pill">🏅 Solved: <b id="scrambleScore">0</b></span><span class="pill streak">🔥 Streak: <b id="wordStreak">0</b></span><span class="pill" style="background:#e9ddff;color:#6235a8;border-color:#c4a9ff">⏳ Time left: <b id="wordTimer">0:30</b></span></div></div>
  
  <div class="stage">
@@ -217,9 +220,12 @@ main{margin:13px auto 15px;padding:0 14px}
   <p class="hint" id="scrambleHint"></p>
   <p class="feedback" id="scrambleFeedback" aria-live="polite">✨ Ready? Tap the letters to start building your answer!</p>
  </div>
- <p class="check-reminder">After arranging all the letters, click <strong>Check answer</strong> to see if your word is correct.</p>
   <div class="actions"><button class="action check" id="wordCheck" type="button">✓ Check answer</button><button class="action next" id="wordNext" type="button">⟳ New word</button><button class="action reset" id="wordReset" type="button">↻ Reset score</button></div>
-</section><p class="footer-note">💡 Every correct answer earns a point. Keep your streak going!</p></main>
+</section><p class="footer-note">💡 Every correct answer earns a point. Keep your streak going!</p>
+ <section class="why-matters" aria-labelledby="whyTitle">
+  <h2 id="whyTitle">💡 Why This Game Matters</h2>
+  <p>This game builds tobacco-prevention vocabulary and helps players become familiar with important words about tobacco, nicotine, and health.</p>
+ </section></main>
 <div class="confetti-layer" id="confetti"></div><div class="win-pop" id="winPop" role="status">🎉 YOU DID IT! 🎉<br><span style="font-size:.55em">Fantastic work!</span></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -237,14 +243,14 @@ function sound(kind="tap"){
 $("soundToggle").addEventListener("click",()=>{soundOn=!soundOn;$("soundToggle").textContent=soundOn?"🔊 Sound on":"🔇 Sound off";$("soundToggle").setAttribute("aria-pressed",String(soundOn));if(soundOn)sound("good")});
 function feedback(msg,type=""){const el=$("scrambleFeedback");el.textContent=msg;el.className="feedback "+type;el.style.display=msg?"flex":"none"}
 let scrambleScore=0,wordStreak=0,wordDeck=[],currentWord=null,selected=[],locked=false;
-const WORD_TIME_LIMIT=15;
+const WORD_TIME_LIMIT=20;
 let timerSeconds=WORD_TIME_LIMIT,timerInterval=null,timerStarted=false;
 function showTimer(){const m=Math.floor(timerSeconds/60),s=String(timerSeconds%60).padStart(2,"0");$("wordTimer").textContent=m+":"+s}
 function stopTimer(){if(timerInterval){clearInterval(timerInterval);timerInterval=null}}
 function timeExpired(){
  stopTimer();locked=true;wordStreak=0;$("wordStreak").textContent=wordStreak;
  renderTiles();renderAnswer();$("wordCheck").disabled=true;
- feedback("⏰ Time's up! The word was "+currentWord[0]+". Choose New word to try again.","bad");
+ feedback("⏰ Time's up! The word was "+currentWord[0]+". Click the new word button to try again.","bad");
  sound("bad");
 }
 function startTimer(){
@@ -321,6 +327,7 @@ function nextWord(){
  currentWord=wordDeck.pop();currentWord.tiles=scrambledLetters(currentWord[0]);selected=[];locked=false;resetTimer();
  $("scrambleHint").textContent="💡 Use this hint to help you: "+currentWord[1];renderTiles();renderAnswer();feedback("");
  $("wordCheck").disabled=false;
+ startTimer();
 }
 function checkWord(){
  if(locked)return;
@@ -329,7 +336,7 @@ function checkWord(){
  if(guess===currentWord[0]){
   locked=true;stopTimer();scrambleScore++;wordStreak++;$("scrambleScore").textContent=scrambleScore;$("wordStreak").textContent=wordStreak;
   renderTiles();renderAnswer();$("wordCheck").disabled=true;
-  feedback("🎉 Brilliant! "+currentWord[0]+" is correct! Choose New word to keep playing.","good");sound("good");celebrate();quickCongrats();
+  feedback("🎉 Brilliant! "+currentWord[0]+" is correct! Click new word button to keep playing.","good");sound("good");celebrate();quickCongrats();
  }else{
   wordStreak=0;$("wordStreak").textContent=wordStreak;feedback("💫 Not quite! Try a different letter order, or use Undo / Clear.","bad");sound("bad");
  }
